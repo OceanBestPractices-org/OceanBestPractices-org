@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OBPS//WorkshopIX//EN
+BEGIN:VEVENT
+UID:workshopix2027@oceanbestpractices.org
+DTSTAMP:20261213T120000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270304
+SUMMARY:OBPS Workshop IX - Evolving and Sustaining Ocean Best Practices
+LOCATION:Online
+DESCRIPTION:Save the date. Session times to be announced.
+END:VEVENT
+END:VCALENDAR
