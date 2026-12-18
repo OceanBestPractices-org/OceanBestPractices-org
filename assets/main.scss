@@ -160,3 +160,202 @@ a:hover {
   margin-top: 60px;
   color: #7f8c8d;
 }
+
+/* Full-width workshop pages (front matter: full_width: true) */
+.page-content-full {
+  --ws-navy: #042940;
+  --ws-band: #eff8f9;
+  --ws-line: #b6d2d7;
+  --ws-teal: #05706d;
+  padding: 0;
+  background-color: white;
+
+  h1, h2, h3, h4 { color: var(--ws-navy); font-weight: 700; line-height: 1.2; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #e39735; outline-offset: 4px; }
+
+  + .site-footer { margin-top: 0; }
+}
+
+.ws-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 60px 0 90px;
+  background: linear-gradient(155deg, #053854, #021728 70%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 60%;
+    background: url('/assets/images/hero.webp') center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%);
+    mask-image: linear-gradient(90deg, transparent, #000 50%);
+  }
+
+  h1 {
+    max-width: 680px;
+    margin-bottom: 25px;
+    color: white;
+    font-size: 3.1em;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 12px rgba(2, 23, 40, 0.6);
+  }
+  p { color: white; }
+  p:last-child { margin-bottom: 0; }
+}
+
+.ws-hero .ws-eyebrow { margin-bottom: 15px; color: #71ebdd; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+
+.ws-meta {
+  font-size: 1.15em;
+  span { display: inline-block; }
+  span + span { margin-left: 18px; padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, 0.5); }
+}
+
+.ws-hero .ws-calendar { color: white; text-decoration: underline; text-underline-offset: 4px; }
+
+.ws-paths {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: -45px;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border: 1px solid #d5e6e9;
+    border-top: 5px solid var(--ws-teal);
+    border-radius: 12px;
+    background-color: white;
+    color: var(--ws-navy);
+    box-shadow: var(--card-shadow);
+  }
+  a:nth-child(2) { border-top-color: #db9245; }
+  a:nth-child(3) { border-top-color: #3979ac; }
+  a:hover { background-color: var(--ws-band); text-decoration: none; }
+  a:hover strong { text-decoration: underline; }
+  span { color: var(--ws-teal); font-size: 0.75em; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  strong { font-family: 'Montserrat', sans-serif; font-size: 1.3em; line-height: 1.2; }
+  small { color: #385568; font-size: 0.95em; }
+}
+
+.ws-band {
+  padding: 60px 0;
+  &:nth-of-type(odd) { background-color: var(--ws-band); }
+  a:not(.ws-btn) { text-decoration: underline; text-underline-offset: 4px; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--ws-teal); }
+  .ws-main > :last-child { margin-bottom: 0; }
+  .ws-main > h4 { font-size: 1.3em; }
+
+  blockquote {
+    margin: 25px 0;
+    padding: 20px 24px;
+    border-left: 4px solid #0da59a;
+    background-color: #e3f3f4;
+    color: var(--ws-navy);
+    font-size: 1em;
+    font-style: normal;
+    letter-spacing: 0;
+    p { margin: 0; }
+  }
+
+  table { border: none; }
+  table tr { background-color: transparent; }
+  th { border: none; background-color: var(--ws-navy); color: white; }
+  td { border: none; border-bottom: 1px solid var(--ws-line); background-color: transparent; }
+  td:first-child { white-space: nowrap; }
+}
+
+.ws-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 6%; }
+
+.ws-band .ws-label {
+  margin-bottom: 12px;
+  color: var(--ws-teal);
+  font-size: 0.85em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.ws-band .ws-title { margin-bottom: 22px; font-size: 2em; letter-spacing: -0.5px; }
+.ws-intro { color: #103d56; font-size: 1.25em; line-height: 1.5; }
+
+.ws-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  counter-reset: pillar;
+  .ws-lead + & { margin-top: 45px; }
+}
+.ws-pillar {
+  counter-increment: pillar;
+  padding-top: 18px;
+  border-top: 2px solid #1aa99f;
+  &::before { content: "0" counter(pillar); color: var(--ws-teal); font-size: 0.8em; font-weight: 700; letter-spacing: 2px; }
+  h4 { margin: 8px 0 14px; font-size: 1.35em; }
+  ul { margin-left: 18px; }
+  > p:last-child a { font-weight: 600; }
+}
+
+.ws-steps {
+  counter-reset: step;
+  h4 { font-size: 1.3em; counter-increment: step; }
+  h4::before { content: "0" counter(step); margin-right: 14px; color: var(--ws-teal); }
+  p { margin-bottom: 28px; }
+}
+
+.ws-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 30px; }
+.ws-question { padding-top: 14px; border-top: 1px solid var(--ws-line); }
+
+.ws-main details { padding: 16px 0; border-top: 1px solid var(--ws-line); }
+.ws-main summary { color: var(--ws-navy); font-size: 1.15em; font-weight: 600; cursor: pointer; }
+.ws-main details ul { margin-top: 14px; }
+
+.ws-chips a {
+  display: inline-block;
+  margin: 0 6px 8px 0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: #d3efec;
+  color: #075c60;
+  font-weight: 600;
+  &:hover { background-color: #b4e8e4; }
+}
+.ws-band .ws-chips a { text-decoration: none; }
+
+.ws-btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background-color: var(--brand-color);
+  color: white;
+  font-weight: 600;
+  &:hover { background-color: var(--ws-navy); color: white; text-decoration: none; }
+  &:visited { color: white; }
+}
+
+.ws-band.ws-contact {
+  background-color: var(--ws-navy);
+  .ws-title, a { color: white; }
+}
+
+@media screen and (max-width: 850px) {
+  .ws-hero::before { width: 100%; opacity: 0.35; -webkit-mask-image: none; mask-image: none; }
+  .ws-hero h1 { font-size: 2.3em; }
+  .ws-paths { grid-template-columns: minmax(0, 1fr); }
+  .ws-lead { display: block; }
+  .ws-side { margin-bottom: 25px; }
+  .ws-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-band { padding: 40px 0; }
+}
+@media screen and (max-width: 550px) {
+  .ws-hero h1 { font-size: 1.8em; }
+  .ws-pillars, .ws-questions { grid-template-columns: minmax(0, 1fr); }
+  .ws-meta span + span { margin-left: 8px; padding-left: 10px; }
+  .ws-meta { font-size: 1em; }
+}
